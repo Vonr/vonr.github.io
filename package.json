@@ -45,6 +45,7 @@
   },
   "type": "module",
   "dependencies": {},
+  "packageManager": "^pnpm@12.0.0",
   "devEngines": {
     "runtime": { "name": "node", "version": "^25.0.0", "onFail": "download" }
   }
