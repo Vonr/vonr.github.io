@@ -8,6 +8,7 @@
     "fix": "eslint --fix src --ext .ts --report-unused-disable-directives --max-warnings 0"
   },
   "devDependencies": {
+    "@types/hast": "^3.0.5",
     "@types/node": "^26.6.12",
     "bun-types": "latest"
   },
@@ -33,6 +34,7 @@
     "remark-rehype": "^11.1.2",
     "typescript": "^5.8.3",
     "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
     "yaml": "^2.7.1"
   }
 }
