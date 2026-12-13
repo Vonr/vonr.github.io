@@ -1,4 +1,4 @@
-import { getModValue } from './util'
+import { getModValue } from './util.js'
 
 const choose = <T>(map: Record<string, T>, mods: string[]): T | undefined => {
     let lastIdx = 0

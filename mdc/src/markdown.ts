@@ -1,7 +1,7 @@
 import { h } from 'hastscript'
 import { exit } from 'node:process'
-import { getFullName, makeRepl } from './repl'
-import { getModValue } from './util'
+import { getFullName, makeRepl } from './repl.js'
+import { getModValue } from './util.js'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeStringify from 'rehype-stringify'
 import remarkRehype, { defaultHandlers } from 'remark-rehype'
@@ -12,7 +12,7 @@ import remarkFrontmatter from 'remark-frontmatter'
 import { unified } from 'unified'
 import yaml from 'yaml'
 import remarkDirective from 'remark-directive'
-import directorPlugin from './plugins/director'
+import directorPlugin from './plugins/director.js'
 import { Element } from 'hast'
 
 if (process.argv.length < 5) {

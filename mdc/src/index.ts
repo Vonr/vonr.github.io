@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import { exit } from 'node:process'
-import { Frontmatter, md, parseFrontmatter } from './markdown'
+import { Frontmatter, md, parseFrontmatter } from './markdown.js'
 import { Feed } from '@numbered/feed'
 
 if (process.argv.length < 5) {
@@ -51,11 +51,21 @@ const feed = new Feed({
     },
 })
 
+const byteToHex = [];
+for (let n = 0; n <= 0xff; ++n)
+{
+    const hexOctet = n.toString(16).padStart(2, "0");
+    byteToHex.push(hexOctet);
+}
+
 for (const article of articles) {
     const content = fs.readFileSync(`${dir}/${article}`)
-    const hasher = new Bun.CryptoHasher('sha256')
-    hasher.update(content)
-    const hash = hasher.digest('hex')
+    const hashBytes = new Uint8Array(await crypto.subtle.digest('SHA-256', content))
+    let hash = ""
+
+    for (let byte of hashBytes) {
+        hash += byteToHex[byte]
+    }
 
     const id = article.replace(/\.md$/, '')
     const path = `${builddir}/${id}.html`
