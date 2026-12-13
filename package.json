@@ -44,5 +44,8 @@
     "fix": "eslint --fix src --ext .svelte --ext .ts --report-unused-disable-directives --max-warnings 0"
   },
   "type": "module",
-  "dependencies": {}
+  "dependencies": {},
+  "devEngines": {
+    "runtime": { "name": "node", "version": "^25.0.0", "onFail": "download" }
+  }
 }
